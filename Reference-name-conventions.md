@@ -13,7 +13,12 @@ perl -i -ane 'printf "chr%s\t%s\n", @F;' 1000genomesloci2012_chr*.txt
 
 ## probloci.txt
 
-This updates the file used to filter known bad loci.
+This will do an inplace update of the file used to filter known bad loci.
 
 ``
+perl -i -ane 'if($. == 1){print $_; next;}; printf "chr%s\t%s\n", @F;' probloci.txt
 ``
+
+## ignore_contigs.txt
+
+Please ensure that all of the non-core reference sequences are named here including the Mitochondria (MT).
